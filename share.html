@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#f6f1e6" />
+    <title>梅花易数·祈卦 · 打开此卦</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", sans-serif;
+        background: #f6f1e6;
+        color: #2c2419;
+        padding: max(1.5rem, env(safe-area-inset-top)) 1.25rem max(2rem, env(safe-area-inset-bottom));
+      }
+      .card {
+        max-width: 26rem;
+        margin: 0 auto;
+        padding: 1.5rem 1.25rem;
+        background: #faf6ee;
+        border: 1px solid rgba(92, 26, 26, 0.12);
+        border-radius: 1rem;
+      }
+      h1 {
+        margin: 0 0 0.5rem;
+        font-size: 1.15rem;
+        font-weight: 600;
+        color: #5c1a1a;
+      }
+      p {
+        margin: 0 0 1rem;
+        line-height: 1.55;
+        font-size: 0.95rem;
+      }
+      .open {
+        display: block;
+        width: 100%;
+        padding: 0.85rem 1rem;
+        border: none;
+        border-radius: 999px;
+        background: #5c1a1a;
+        color: #faf6ee;
+        font-size: 1rem;
+        font-weight: 600;
+        text-align: center;
+        text-decoration: none;
+      }
+      .hint {
+        margin-top: 1rem;
+        font-size: 0.82rem;
+        color: #6a5f52;
+      }
+      .hint a {
+        color: #5c1a1a;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <h1 id="title">梅花易数·祈卦</h1>
+      <p id="lede">友人与你分享了一卦。请点下方按钮，在 App 中查看完整六步解卦。</p>
+      <a class="open" id="open-app" href="#">在祈卦中打开</a>
+      <p class="hint" id="hint">
+        需已安装「梅花易数·祈卦」<strong>1.2</strong> 及以上。
+        <a href="https://apps.apple.com/app/id6841956108">前往 App Store</a>
+      </p>
+    </div>
+    <script>
+      (function () {
+        const params = new URLSearchParams(window.location.search);
+        if (!params.get("u") || !params.get("l") || !params.get("m")) {
+          document.getElementById("lede").textContent = "链接不完整，请让对方重新分享。";
+          document.getElementById("open-app").hidden = true;
+          return;
+        }
+        const name = params.get("n");
+        if (name) {
+          document.getElementById("title").textContent = "所分享 · " + name;
+        }
+        const appUrl = "meihuayishu://gua?" + params.toString();
+        const openEl = document.getElementById("open-app");
+        openEl.href = appUrl;
+        openEl.addEventListener("click", function (event) {
+          event.preventDefault();
+          window.location.href = appUrl;
+        });
+      })();
+    </script>
+  </body>
+</html>
